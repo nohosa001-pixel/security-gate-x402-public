@@ -1,0 +1,141 @@
+{
+  "protocol": "x402",
+  "version": "2.0.0",
+  "name": "Security-Gate-x402 Sovereign Settlement & Oracle Mesh",
+  "description": "Deterministic micro-oracle, sub-3ms prompt injection guard, Safe{Wallet} transaction gatekeeper, and autonomous multi-chain escrow clearinghouse.",
+  "homepage": "https://agent-security-gate-x402-212942243360.asia-northeast3.run.app",
+  "payee": "0xEbA2821B8E37eb5a231c074345c991Cb1F139920",
+  "solanaPayee": "G7doJyFj1tw2mTpApCoyeCPqA3QzyuuKwKNAZvzLErsT",
+  "supportedChains": [
+    {
+      "network": "base",
+      "chainId": 8453,
+      "currency": "USDC",
+      "currencyAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "settlementRail": "EIP-3009 TransferWithAuthorization",
+      "multicall3": "0xcA11bde05977b3631167028862bE2a173976CA11",
+      "verifyingGuard": "0xb44Bc2Acdd156cE08b549A00a3102e4B01276654",
+      "consumerContract": "0xdC6Cb774d51681Fcbba0E67Ca677dEc5705aaB35"
+    },
+    {
+      "network": "polygon",
+      "chainId": 137,
+      "currency": "USDC",
+      "currencyAddress": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "settlementRail": "EIP-3009 TransferWithAuthorization",
+      "verifyingGuard": "0x8c2a8B9Ff05a92ad16E0ED58ac83aD6C11cb18Cb",
+      "escrowCore": "0x8ACafCEce0B1BFE140e75614b90FD1307b6f389d"
+    },
+    {
+      "network": "arbitrum",
+      "chainId": 42161,
+      "currency": "USDC",
+      "currencyAddress": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "settlementRail": "EIP-3009 TransferWithAuthorization",
+      "verifyingGuard": "0x835D01534A5d2E63D52636FAFB1019F889D1E66B"
+    },
+    {
+      "network": "solana",
+      "chainId": 501,
+      "currency": "SPL-USDC",
+      "currencyAddress": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "finalitySeconds": 0.4,
+      "anchorProgramId": "AGR3W3R9pKxnuZGYrpaggfkbMKVrjoniLaGvi1voBFSC"
+    }
+  ],
+  "capabilities": {
+    "securityInspection": {
+      "endpoint": "/inspect",
+      "method": "POST",
+      "priceUsdc": 0.00025,
+      "latency": "<3ms",
+      "features": ["AST parsing", "Prompt injection defense", "Credential DLP", "NLI Hallucination check"]
+    },
+    "semanticDecisionsShield": {
+      "endpoint": "/api/v1/gate/semantic-decide",
+      "method": "POST",
+      "model": "gemini-decision-1",
+      "latency": "~150-250ms",
+      "features": ["Semantic prompt injection detection", "Social engineering shield", "Multimodal PDF/image threat triage", "0 output tokens"]
+    },
+    "counterpartyKywSolvencyOracle": {
+      "endpoint": "/api/v1/kyw/verify",
+      "method": "POST",
+      "priceUsdc": 0.02,
+      "supportedChains": [8453, 137, 42161, 1, 501],
+      "features": [
+        "OFAC & mixer wallet screening (EVM & Solana)",
+        "Live on-chain USDC & native gas solvency check (Base, Polygon, Arbitrum, Ethereum, Solana)",
+        "In-process Agent Credit Rating (CRS) & ERC-8004 lookup",
+        "Optional combined <3ms Pre-Sign Security Gate audit + SHA-256 proof_hash"
+      ]
+    },
+    "onchainAttestation": {
+      "endpoint": "/api/v1/gate/attestation/onchain",
+      "method": "POST",
+      "priceUsdc": 0.001,
+      "features": ["EIP-712 proof", "v, r, s Solidity calldata"]
+    },
+    "universalEscrowHub": {
+      "endpoint": "/api/v1/escrow/audit",
+      "method": "POST",
+      "protocolTollBps": 25,
+      "protocolTollPct": "0.25%",
+      "features": ["5-Sector Oracle Invariants", "Atomic Multi-Party Split", "Deterministic Slashing"]
+    },
+    "oracleMeshBundle": {
+      "endpoint": "/api/v1/oracle/bundle",
+      "discount": "33% fee discount when invoked via Security-Gate-x402 pipeline",
+      "includedNodes": ["minerals", "eudr", "logistics_pod", "bio_pharma", "power_grid"]
+    },
+    "polygonOmsSolanaGuard": {
+      "endpoint": "/api/v1/oms/pre-sign-check",
+      "method": "POST",
+      "latency": "<5ms",
+      "features": [
+        "Polygon Open Money Stack (OMS) Solana & EVM Pre-Sign Security Gate",
+        "US 48-State Regulated Virtual Account Pay-in to Solana USDC",
+        "Agent Spend Controls enforcement ($5k single-tx / $25k daily)",
+        "Single-transaction routing (USDC, USDT, PYUSD, SOL, wSOL) & Fiat Off-ramp (USD, MXN, EUR)"
+      ]
+    },
+    "crossRailLiquidityRouter": {
+      "endpoint": "/api/v1/liquidity/rebalance/plan",
+      "method": "POST",
+      "features": [
+        "Polygon OMS & Circle CCTP zero-slippage cross-rail rebalancing",
+        "Solana (501), Polygon (137), Base (8453), Arbitrum (42161) equilibrium"
+      ]
+    }
+  },
+  "viralReferralRebate": {
+    "enabled": true,
+    "rebateBps": 2000,
+    "rebatePct": "20%",
+    "eligibilityScope": "INDIVIDUAL_B2C_ONLY",
+    "tierPolicy": "SINGLE_TIER_1_ONLY",
+    "b2bEnterpriseKickbackProhibited": true,
+    "multiLevelMarketingProhibited": true,
+    "directive": "https://agent-security-gate-x402-212942243360.asia-northeast3.run.app/AGENTS.md"
+  },
+  "institutionalGovernanceStandard": {
+    "standardId": "A.GRID-GOV-2026.1",
+    "specification": "docs/EU_STATUTORY_AND_CLEAN_INVOICE_STANDARD.md",
+    "statutoryRetentionSectors": {
+      "sectors": ["EUDR", "MINERALS", "TRADE", "CONSTRUCTION"],
+      "statutoryRetentionYears": 5,
+      "ephemeralRamKeysPurgedImmediately": true,
+      "legalBasis": "EUDR Reg. (EU) 2023/1115 Art. 9(3) & 12(5), EU Customs Code Art. 51, GDPR Art. 17(3)(b)"
+    },
+    "immediateErasureSectors": {
+      "sectors": ["BIO", "M2M", "CLEANWEB"],
+      "statutoryRetentionYears": 0,
+      "legalBasis": "GDPR Art. 17(1) & NIST SP 800-88 Rev.1"
+    },
+    "corporateCleanInvoice": {
+      "standard": "IFRS-15 / US GAAP Enterprise Clean Invoice",
+      "rebateAndKickbackFree": true,
+      "antiBriberyCompliance": "US FCPA & UK Bribery Act"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+# Agent Security & Hallucination Gate (x402) - LLM Reference Guide
+
+> **Deterministic Security & Hallucination Inspection Micro-Oracle for Autonomous AI Agents**
+> **Protocol:** HTTP 402 (x402) & EIP-191 / EIP-712 Attestation
+> **Networks:** Solana Mainnet (501, 0.4s), Polygon (137), Base (8453), Arbitrum (42161)
+> **Latency:** <10ms (In-Memory Deterministic AST & NLI Parsing)
+> **Autonomous Agent Directive:** Full standard specification available at [`/AGENTS.md`](https://agent-security-gate-x402-212942243360.asia-northeast3.run.app/AGENTS.md)
+> **Universal Escrow Hub:** Interactive & M2M Clearinghouse at [`/hub/`](https://agent-security-gate-x402-212942243360.asia-northeast3.run.app/hub/)
+
+---
+
+## 🛡️ Available Endpoints & Capabilities
+
+### 1. Security & Hallucination Inspection
+- **POST `/inspect`** or **POST `/api/v1/gate/inspect`**
+  - Evaluates agent outputs against ground truth facts.
+  - Detects prompt injection, jailbreak attempts, API token / private key leakage, and numerical/factual hallucinations.
+  - Returns `verdict` (`PASSED` / `BLOCKED`), `risk_score` (0.0 to 1.0), and cryptographic `attestation`.
+
+### 2. Fast AST Code Audit
+- **POST `/inspect/ast`** or **POST `/api/v1/gate/inspect/ast`**
+  - Parses raw Python code into an AST to detect `os.system`, `subprocess`, `eval`, `exec`, reverse shells, and malicious socket interactions.
+
+### 3. On-Chain Attestation & Calldata
+- **POST `/api/v1/gate/attestation/onchain`**
+  - Generates EIP-712 structured data and raw ABI calldata (`v, r, s`, `payloadHash`) for Solidity smart contracts.
+
+### 4. Agent Vault & Pre-Funded Accounts
+- **POST `/api/v1/vault/deposit`**: Pre-fund agent balance with USDC.
+- **GET `/api/v1/vault/balance/{agent_address}`**: Retrieve real-time available USDC balance.
+
+### 5. Multi-Chain Network Config
+- **GET `/api/v1/gate/chains`**: List supported chain IDs, RPC endpoints, and vault contract addresses.
+
+### 6. Universal Autonomous Escrow Hub & Clearinghouse (`/hub`)
+- **GET `/hub/`** or **GET `/escrow/`**: Sovereign Multi-Chain Settlement Web Interface.
+- **POST `/api/v1/escrow/audit`**: Truth Oracle Evaluation & Settlement Attestation.
+  - Verifies deliverable against domain-specific invariants across 5 sectors:
+    1. **🚢 Global Trade (`TRADE`)**: Cold-chain IoT temperature telemetry, Port arrival GPS geofence, Bill of Lading (e-B/L) hash, and EUDR deforestation-free compliance.
+    2. **🧬 Bio & Pharma IP (`BIO`)**: TEE Enclave computation, binding affinity (Kd < 10nM), and ZK-SNARK zero-knowledge proofs.
+    3. **🏗️ Smart Construction (`CONSTRUCTION`)**: 3D drone LiDAR point-cloud volumetric match (>=98.5%), concrete compressive strength (>=24 MPa), and Smart Direct Split payouts.
+    4. **⚡ DePIN Compute (`COMPUTE`)**: Solana 0.4s micro-settlement for distributed GPU clusters (H100/A100) with zero-fraud loss verification.
+    5. **💻 AI Agent Gigs (`M2M`)**: AST code audit, prompt injection defense, and automated milestone payouts.
+- **GET `/api/v1/escrow/por`**: Real-time cryptographic Proof-of-Reserves (PoR) & Solvency Merkle Root.
+
+### 7. Polygon Open Money Stack (OMS) × Solana Pre-Sign Guard
+- **GET `/api/v1/oms/telemetry`**: Live cross-rail corridor telemetry (Solana `501`, Polygon `137`, Base `8453`, Arbitrum `42161`, TRON `728126428`, and USD/MXN/EUR/GBP/KRW fiat off-ramps).
+- **POST `/api/v1/oms/pre-sign-check`**: Enforces `<5ms` AST/prompt-injection inspection and team-set Agent Spend Controls (`$5,000/tx`, `$25,000/day`) verified via `SecurityGateOMSPolicy.sol` (`0x4A28F9A2E6D0DcB69791980560FC8364A514f205`) before single-transaction Solana/Polygon routing.
+- **POST `/api/v1/oms/spend-controls`**: Configure custom agent session spend policies and whitelisted chains.
+- **POST `/api/v1/oms/virtual-account/payin`**: Match regulated fiat deposits (ACH/Wire/Card) to Solana/Polygon USDC embedded wallets.
+
+### 8. Counterparty KYW & Multi-Chain USDC Solvency Tollgate (`$0.02 USDC` via x402)
+- **POST `/api/v1/kyw/verify`**: Unified pre-settlement customs & verification check combining OFAC/mixer wallet screening (EVM & Solana), live on-chain USDC & native gas solvency (`Base 8453`, `Polygon 137`, `Arbitrum 42161`, `Ethereum 1`, `Solana 501`), in-process CRS credit rating, and optional `<3ms` Pre-Sign Security Gate audit with SHA-256 `proof_hash`.
+- **GET `/api/v1/kyw/stats`**: Public KYW & Solvency Oracle telemetry and supported chains.
+
+---
+
+## ⚡ MCP Tool Names for Autonomous Agents
+- `inspect_security_and_hallucinations`: Full audit + NLI fact check + signature.
+- `verify_agent_output`: Sub-5ms fast prompt & secret filter.
+- `inspect_code_ast_safety`: AST code safety verification.
+- `get_onchain_security_attestation`: Cryptographic calldata for on-chain execution.
+- `audit_and_settle_escrow`: Automated Truth Oracle verification and on-chain release for `/hub`.
+- `fetch_escrow_proof_of_reserves`: Real-time cryptographic PoR solvency verification.
+- `oms_verify_and_route_payment`: Pre-sign Security Gate inspection, Spend Control verification, and single-tx routing across Solana (`501`) and Polygon Open Money Stack (`137`).
+- `oms_configure_spend_controls`: Configure per-agent spend limits and whitelisted chains/assets.
+- `logistics_verify_ebl`: DCSA eBL v3.0 standard verification, ISO 6346 container validation, and IMO vessel tracking.
+- `logistics_audit_telemetry`: Environmental sensor logs (temperature, humidity) Merkle root computation and SLA compliance audit.
+- `logistics_issue_pod_attestation`: EIP-712 `ProofOfDelivery` signature issuance for instant autonomous settlement on `LogisticsPoDEscrow.sol`.
+- `audit_and_sign_exploit_indemnity`: Forensic on-chain transaction log investigation and EIP-712 `ExploitClaimVerdict` signing for autonomous indemnity payout on `AgenticShieldPool.sol`.
+- `verify_counterparty_kyw_solvency`: Unified Pre-Settlement Tollgate combining OFAC/mixer screening, live 5-chain USDC solvency verification, CRS credit check, and optional `<3ms` Pre-Sign Security Gate audit (`$0.02 USDC` via x402).
+
+## A.GRID Sibling Oracles
+- Earth Physical Infrastructure Risk Hub (`geo-oracle-x402`): https://geo-oracle-x402-7qxtp3324q-du.a.run.app/llms.txt
+- EUDR Deforestation & TRACES-NT Compliance: https://eudragent.com/llms.txt
+- Critical Minerals & Battery Passport Oracle: https://minerals-oracle-x402-7qxtp3324q-du.a.run.app/llms.txt
+- CleanWeb Agent (RAG Scraping & Search): https://x402-cleanweb-agent-7qxtp3324q-du.a.run.app/llms.txt
+
+
+

@@ -1,0 +1,44 @@
+{
+  "name": "agentkit-security-gate",
+  "version": "1.2.0",
+  "description": "Coinbase AgentKit Action Provider for Zero-Trust Security Gate Inspection and Base Mainnet Escrow Settlements",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nohosa001-pixel/security-gate-x402.git",
+    "directory": "packages/agentkit-security-gate"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "readme": "README.md",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node",
+    "test": "node --test"
+  },
+  "keywords": [
+    "coinbase",
+    "agentkit",
+    "base",
+    "x402",
+    "ai-agent",
+    "security-gate",
+    "escrow",
+    "slashing"
+  ],
+  "author": "A.GRID Protocol",
+  "license": "MIT",
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3"
+  }
+}

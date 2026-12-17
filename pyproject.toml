@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-security-gate-x402"
+version = "2.4.0"
+description = "Cloud-Native Thin MCP Client for A.GRID Security Gate x402 — Sub-5ms Prompt Injection, AST, Shell, KYW/Solvency & Escrow Gateway."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+  { name = "Security Gate Team", email = "developer@security-gate-x402.com" }
+]
+keywords = [
+  "ai-agents",
+  "security",
+  "guardrails",
+  "guarded-safe-wallet",
+  "gnosis-safe",
+  "hallucination",
+  "x402",
+  "attestation",
+  "polygon",
+  "base",
+  "arbitrum",
+  "mcp",
+  "glama",
+  "fastapi"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Topic :: Security",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12"
+]
+dependencies = [
+  "httpx>=0.27.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.23.0"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+
+[project.urls]
+Homepage = "https://github.com/nohosa001-pixel/security-gate-x402"
+Repository = "https://github.com/nohosa001-pixel/security-gate-x402"
+
+[project.scripts]
+agent-security-gate-x402 = "security_gate_mcp_proxy:main"
+agent-security-gate = "security_gate_mcp_proxy:main"
+security-gate-mcp = "security_gate_mcp_proxy:main"
+x402-security-agent = "security_gate_mcp_proxy:main"
+
+[tool.setuptools]
+py-modules = ["security_gate_mcp_proxy"]
+packages = []
+

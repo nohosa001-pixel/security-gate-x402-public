@@ -1,0 +1,14 @@
+include README.md
+include LICENSE
+include security_gate_mcp_proxy.py
+prune app
+prune contracts
+prune sdk
+prune eliza-upstream
+prune packages
+prune tests
+prune marketing
+prune scripts
+prune showcase_agent
+prune private
+global-exclude *.py[cod] __pycache__ *.so
