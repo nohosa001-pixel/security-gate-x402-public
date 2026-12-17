@@ -6,6 +6,15 @@
 > **Latency:** <10ms (In-Memory Deterministic AST & NLI Parsing)
 > **Autonomous Agent Directive:** Full standard specification available at [`/AGENTS.md`](https://agent-security-gate-x402-212942243360.asia-northeast3.run.app/AGENTS.md)
 > **Universal Escrow Hub:** Interactive & M2M Clearinghouse at [`/hub/`](https://agent-security-gate-x402-212942243360.asia-northeast3.run.app/hub/)
+> **Public Thin Client & SDKs:** `https://github.com/nohosa001-pixel/security-gate-x402-public`
+
+---
+
+## ⚡ 10-Second Developer Quickstart
+- **Claude Code / MCP (Remote HTTP):** `claude mcp add --transport http agrid-security-gate https://agent-security-gate-x402-212942243360.asia-northeast3.run.app/mcp`
+- **Stdio Thin Proxy (PyPI `v2.4.0`):** `uvx agent-security-gate-x402` (forwards `SECURITY_GATE_API_KEY`, `SECURITY_GATE_VAULT_KEY`, `SECURITY_GATE_X402_SIGNATURE`, or `?trial=1`)
+- **REST Smoke Test (`curl`):** `curl -s -X POST "https://agent-security-gate-x402-212942243360.asia-northeast3.run.app/api/v1/inspect?trial=1" -H "Content-Type: application/json" -d '{"payload":"hello","is_code":false}'`
+- **npm Packages:** `npm i elizaos-plugin-security-gate` (`v2.10.0`) · `npm i agentkit-security-gate` (`v1.2.0`) · `npm i agrid-sdk` (`v1.1.0`)
 
 ---
 
