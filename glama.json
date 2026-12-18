@@ -2,7 +2,7 @@
   "$schema": "https://glama.ai/mcp/schemas/server.json",
   "name": "agent-security-gate-x402",
   "description": "The Spend Firewall for Autonomous Agents: Ultra-low latency (<10ms) zero-trust spend gate, prompt injection defense, infinite loop blocker, and EIP-712 attestation engine.",
-  "homepage": "https://github.com/nohosa001-pixel/security-gate-x402",
+  "homepage": "https://github.com/nohosa001-pixel/security-gate-x402-public",
   "maintainers": [
     "nohosa001-pixel"
   ],

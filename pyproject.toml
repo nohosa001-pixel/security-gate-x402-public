@@ -55,8 +55,8 @@ pythonpath = ["."]
 asyncio_mode = "auto"
 
 [project.urls]
-Homepage = "https://github.com/nohosa001-pixel/security-gate-x402"
-Repository = "https://github.com/nohosa001-pixel/security-gate-x402"
+Homepage = "https://github.com/nohosa001-pixel/security-gate-x402-public"
+Repository = "https://github.com/nohosa001-pixel/security-gate-x402-public"
 
 [project.scripts]
 agent-security-gate-x402 = "security_gate_mcp_proxy:main"
